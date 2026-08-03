@@ -25,17 +25,21 @@ def load_config(path: str | Path) -> dict:
 
 
 def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None):
-    """Return (runner, torch_model, device). Probes the runner for the nn.Module inside."""
+    """Return (runner, torch_model, device) using anemoi-inference's SimpleRunner.
+
+    Matches ECMWF's official run_AIFS_v1.1 notebook API (anemoi-inference==0.6.3):
+        runner = SimpleRunner({"huggingface": repo_id}, device="cuda")
+        for state in runner.run(input_state=..., lead_time=6): ...
+
+    The nn.Module may be created lazily; if runner.model isn't available yet, callers can
+    fetch it after the first run(). We return whatever is available at load time.
+    """
     import torch
     import torch.nn as nn
+    from anemoi.inference.runners.simple import SimpleRunner
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-
-    from anemoi.inference.runners.default import DefaultRunner
-    from anemoi.inference.config import Configuration
-
-    cfg = Configuration(checkpoint={"huggingface": repo_id})
-    runner = DefaultRunner(cfg)
+    runner = SimpleRunner({"huggingface": repo_id}, device=device)
 
     torch_model = None
     for attr in ("model", "_model", "torch_model", "module"):
@@ -43,18 +47,7 @@ def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None)
         if isinstance(obj, nn.Module):
             torch_model = obj
             break
-        inner = getattr(obj, "model", None) if obj is not None else None
-        if isinstance(inner, nn.Module):
-            torch_model = inner
-            break
-
-    if torch_model is None:
-        raise RuntimeError(
-            "Could not locate nn.Module in runner. Attributes: "
-            f"{[a for a in dir(runner) if not a.startswith('__')]}"
-        )
-
-    return runner, torch_model.to(device).eval(), device
+    return runner, torch_model, device
 
 
 def discover_modules(model) -> dict:
