@@ -27,19 +27,20 @@ VOL = "/vol"
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
+    # EXACT versions from ECMWF's official run_AIFS_v1.1 notebook. Do NOT bump these:
+    # newer torch/PyG/anemoi break loading this checkpoint (missing torch_geometric inspector).
     .pip_install(
-        "torch>=2.1",
-        "anemoi-inference[huggingface]",
-        "anemoi-training",
-        "anemoi-datasets",
-        "huggingface_hub",
-        "numpy", "xarray", "zarr", "polars", "pyyaml",
-        "onnx", "onnxruntime",
-        "peft", "bitsandbytes", "accelerate",
+        "torch==2.5.1",
+        "anemoi-inference[huggingface]==0.6.3",
+        "anemoi-models==0.5.0",
+        "torch-geometric==2.4.0",
+        "earthkit-regrid==0.4.0",
+        "earthkit-data",
+        "ecmwf-opendata",
+        "numpy", "polars", "pyyaml", "onnx", "onnxruntime",
     )
-    # flash-attn works on A100 but the build is slow/fragile; anemoi falls back to SDPA without it.
-    # Uncomment once the baseline runs, if you want the speedup:
-    # .pip_install("flash-attn", extra_options="--no-build-isolation")
+    # No flash-attn: on A100 we fall back to SDPA via the ANEMOI_* env vars set in _backend.py.
+    # (Installing flash-attn is slow/fragile; not needed for the baseline.)
     .add_local_dir(".", remote_path=REPO)  # ship the current repo (run `modal run` from repo root)
 )
 
