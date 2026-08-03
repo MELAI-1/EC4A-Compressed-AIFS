@@ -39,7 +39,11 @@ def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None)
     from anemoi.inference.runners.simple import SimpleRunner
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    runner = SimpleRunner({"huggingface": repo_id}, device=device)
+    runner = SimpleRunner(
+        {"huggingface": repo_id},
+        device=device,
+        validate_environment=False,   # skip strict train/inference version check
+    )
 
     torch_model = None
     for attr in ("model", "_model", "torch_model", "module"):

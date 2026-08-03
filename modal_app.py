@@ -33,6 +33,8 @@ image = (
         "torch==2.5.1",
         "anemoi-inference[huggingface]==0.6.3",
         "anemoi-models==0.5.0",
+        "anemoi-graphs==0.5.2",
+        "anemoi-datasets==0.5.21",
         "torch-geometric==2.4.0",
         "earthkit-regrid==0.4.0",
         "earthkit-data",
