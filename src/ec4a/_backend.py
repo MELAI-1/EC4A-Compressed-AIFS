@@ -17,6 +17,8 @@ os.environ.setdefault(
 )
 os.environ.setdefault("ANEMOI_INFERENCE_GRAPHTRANSFORMER_ATTENTION_BACKEND", "pyg")
 
+# Skip strict train/inference version validation (anemoi 0.6.3 has no kwarg for it).
+os.environ.setdefault("ANEMOI_INFERENCE_ENVIRONMENT_VALIDATION", "skip")
 
 def load_config(path: str | Path) -> dict:
     import yaml
@@ -39,11 +41,7 @@ def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None)
     from anemoi.inference.runners.simple import SimpleRunner
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    runner = SimpleRunner(
-        {"huggingface": repo_id},
-        device=device,
-        validate_environment=False,   # skip strict train/inference version check
-    )
+    runner = SimpleRunner({"huggingface": repo_id}, device=device)
 
     torch_model = None
     for attr in ("model", "_model", "torch_model", "module"):
