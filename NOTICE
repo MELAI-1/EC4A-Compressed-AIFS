@@ -1,0 +1,15 @@
+EC4A — Compressed AIFS
+Copyright 2026 EC4A Team (Astride Melvin Fokam Ninyim, Khadija Edarzi, Similoluwa Okunowo)
+
+This product includes and derives from the AIFS model developed by the European Centre for
+Medium-Range Weather Forecasts (ECMWF):
+  - ecmwf/aifs-single-1.1  (https://huggingface.co/ecmwf/aifs-single-1.1)
+  - Model weights: licensed under CC-BY-4.0 (ECMWF).
+  - Anemoi code/notebooks: licensed under Apache-2.0 (ECMWF).
+
+EC4A source code is licensed under the Apache License 2.0 (see LICENSE).
+Any redistributed compressed weights derived from AIFS remain subject to CC-BY-4.0 and must
+credit ECMWF accordingly.
+
+This project also uses: ERA5 (Copernicus/ECMWF), CHIRPS (UCSB/CHC), TAMSAT (Univ. of Reading),
+GHCN/SYNOP (NOAA), and WeatherBench2 (Google Research). See docs/ and data/README.md.

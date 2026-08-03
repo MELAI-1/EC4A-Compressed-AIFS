@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# EC4A: never version heavy data or checkpoints
+artifacts/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.zarr/
+*.grib
+*.nc
+data/**/*.csv
+data/**/*.zip
+!data/README.md
+
+# HF / caches
+.cache/
+hf_home/
+wandb/
+
+# Notebooks output
+.ipynb_checkpoints/
+
+# Rust
+rust/**/target/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

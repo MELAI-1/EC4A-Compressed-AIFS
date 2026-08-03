@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ec4a"
+version = "0.1.0"
+description = "EC4A — Compressed AIFS for edge weather forecasting in Africa"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Astride Melvin Fokam Ninyim" },
+  { name = "Khadija Edarzi" },
+  { name = "Similoluwa Okunowo" },
+]
+dependencies = [
+  "torch>=2.1",
+  "anemoi-inference[huggingface]",
+  "anemoi-training",
+  "anemoi-datasets",
+  "huggingface_hub",
+  "numpy",
+  "xarray",
+  "zarr",
+  "polars",              # fast tabular preprocessing + benchmark reports
+  "pyyaml",
+  "onnx",
+  "onnxruntime",
+]
+
+[project.optional-dependencies]
+compress = ["peft", "bitsandbytes", "accelerate"]   # LoRA / QLoRA (CUDA)
+dashboard = ["streamlit", "matplotlib", "cartopy"]
+dev = ["pytest", "ruff", "pyyaml"]
+
+[project.scripts]
+ec4a-baseline = "ec4a.baseline:main"
+ec4a-profile = "ec4a.profiling:main"
+ec4a-prune = "ec4a.pruning:main"
+ec4a-export = "ec4a.export_onnx:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

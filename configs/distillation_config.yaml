@@ -1,0 +1,9 @@
+# Teacher-student distillation to recover skill lost to compression.
+teacher_repo: ecmwf/aifs-single-1.1
+student_ckpt: artifacts/pruned_quantized.pt
+loss: latent_mse                # match intermediate latent representations
+match_layers: []                # REQUIRED: fill with processor block names to supervise
+max_iterations: 2000            # capped to stay within GPU budget
+lr: 1.0e-4
+era5_subset_weeks: 6            # short subset, not a full year
+target_skill_fraction: 0.70     # >=70% of AIFS RMSE/ACC; document gap if not reached

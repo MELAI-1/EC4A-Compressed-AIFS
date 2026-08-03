@@ -1,0 +1,12 @@
+[package]
+name = "ec4a-infer"
+version = "0.1.0"
+edition = "2021"
+description = "Native ONNX inference CLI for compressed AIFS (offline, no Python)."
+license = "Apache-2.0"
+
+[dependencies]
+ort = "2"                                  # ONNX Runtime bindings
+clap = { version = "4", features = ["derive"] }
+ndarray = "0.15"
+anyhow = "1"

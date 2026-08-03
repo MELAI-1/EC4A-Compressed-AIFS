@@ -1,0 +1,7 @@
+# Structured attention-head pruning (MVP: Global Magnitude; Taylor + relevance for ablation)
+method: global_magnitude        # one of: global_magnitude | taylor | relevance
+target_ratio: 0.30              # fraction of heads to remove globally
+pareto_ratios: [0.10, 0.20, 0.30]  # sweep for the Pareto curve
+num_heads: null                 # REQUIRED: set from the AIFS model card / config
+scope: attention_output_proj    # which linear modules carry the heads
+seed: 42

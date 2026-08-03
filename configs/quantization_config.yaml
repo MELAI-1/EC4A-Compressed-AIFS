@@ -1,0 +1,6 @@
+# Post-training quantization (MVP). QAT is future work (too costly on a 1-month/Kaggle budget).
+mode: ptq                       # ptq (MVP) | qat (future)
+dtype: int8
+backend: onnxruntime            # dynamic/static PTQ via ORT on the exported ONNX graph
+calibration_samples: 64         # for static PTQ; ignored for dynamic
+use_bitsandbytes_8bit_optim: true   # only if a light fine-tune is needed

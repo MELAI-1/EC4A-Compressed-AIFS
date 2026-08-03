@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "EC4A: Edge AI Weather Forecasting for Africa (Compressed AIFS)"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: Astride Melvin
+    family-names: Fokam Ninyim
+  - given-names: Khadija
+    family-names: Edarzi
+  - given-names: Similoluwa
+    family-names: Okunowo
+repository-code: "https://github.com/MELAI-1/ec4a-compressed-aifs"
+license: Apache-2.0
+keywords:
+  - weather-forecasting
+  - model-compression
+  - AIFS
+  - Anemoi
+  - LoRA
+  - edge-AI

@@ -1,0 +1,39 @@
+% EC4A — Climate Change AI @ NeurIPS 2026 (Papers track: 4 pages + references)
+% Use the official NeurIPS 2026 style. ANONYMIZE before submission.
+\documentclass{article}
+\usepackage[final]{neurips_2026}   % swap for the CCAI/NeurIPS 2026 style files
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{EC4A: Compressing AIFS for Offline Weather Forecasting in Low-Resource Settings}
+\author{Anonymous}   % keep anonymous for double-blind review
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present EC4A, an application-level pipeline that compresses ECMWF's AIFS into a laptop-ready,
+offline model for African NMHS, combining structured head pruning, INT8 quantization, distillation,
+and LoRA-based regional adaptation within the Anemoi ecosystem. To our knowledge, this is the first
+application of relevance-propagation-guided head selection to an AI-NWP model.
+\end{abstract}
+
+\section{Introduction}
+% Problem: AIFS needs A100/H100 + connectivity; barrier for African NMHS.
+
+\section{Method}
+% Pruning (magnitude/Taylor/relevance), PTQ INT8, distillation, LoRA/QLoRA (Sahel).
+
+\section{Results}
+% Pareto curves; CPU latency/RAM; Sahel case study. Honest MVP framing.
+
+\section{Related Work}
+% Weather compression; AttnLRP (arXiv:2402.05602); Marchuk (arXiv:2603.24428) as an
+% alternative latent flow-matching paradigm (NOT a compression baseline).
+
+\section{Limitations and Future Work}
+% Single region/rank; QAT, SP2-Prune, federated QLoRA, Mamba/latent methods as future work.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
