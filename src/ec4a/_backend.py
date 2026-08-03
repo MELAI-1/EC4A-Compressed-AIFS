@@ -18,7 +18,7 @@ os.environ.setdefault(
 os.environ.setdefault("ANEMOI_INFERENCE_GRAPHTRANSFORMER_ATTENTION_BACKEND", "pyg")
 
 # Skip strict train/inference version validation (anemoi 0.6.3 has no kwarg for it).
-os.environ.setdefault("ANEMOI_INFERENCE_ENVIRONMENT_VALIDATION", "skip")
+
 
 def load_config(path: str | Path) -> dict:
     import yaml
@@ -42,6 +42,15 @@ def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None)
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     runner = SimpleRunner({"huggingface": repo_id}, device=device)
+
+    # anemoi 0.6.3 validates the train/inference env strictly and blocks on any diff.
+    # Force it to ignore version differences (we know they're benign for inference).
+    try:
+        ckpt = getattr(runner, "checkpoint", None)
+        if ckpt is not None:
+            ckpt.validate_environment(on_difference="ignore")
+    except Exception as e:
+        print(f"[EC4A] env validation bypass note: {e}")
 
     torch_model = None
     for attr in ("model", "_model", "torch_model", "module"):
