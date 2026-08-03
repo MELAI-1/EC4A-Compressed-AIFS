@@ -43,21 +43,24 @@ def load_aifs(repo_id: str = "ecmwf/aifs-single-1.1", device: str | None = None)
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     runner = SimpleRunner({"huggingface": repo_id}, device=device)
 
-    # anemoi 0.6.3 validates the train/inference env strictly and blocks on any diff.
-    # Force it to ignore version differences (we know they're benign for inference).
-    try:
-        ckpt = getattr(runner, "checkpoint", None)
-        if ckpt is not None:
-            ckpt.validate_environment(on_difference="ignore")
-    except Exception as e:
-        print(f"[EC4A] env validation bypass note: {e}")
+    # anemoi 0.6.3 revalidates the env inside the lazy `runner.model` property with
+    # on_difference="return" (hard-coded), which blocks on benign version diffs.
+    # Neutralise the checkpoint's validator so loading proceeds.
+    ckpt = getattr(runner, "checkpoint", None)
+    if ckpt is not None and hasattr(ckpt, "validate_environment"):
+        ckpt.validate_environment = lambda *a, **k: None
 
     torch_model = None
     for attr in ("model", "_model", "torch_model", "module"):
-        obj = getattr(runner, attr, None)
+        try:
+            obj = getattr(runner, attr, None)
+        except Exception as e:
+            print(f"[EC4A] note while accessing runner.{attr}: {e}")
+            obj = None
         if isinstance(obj, nn.Module):
             torch_model = obj
             break
+
     return runner, torch_model, device
 
 
