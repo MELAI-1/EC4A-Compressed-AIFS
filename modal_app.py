@@ -41,6 +41,7 @@ image = (
         "ecmwf-opendata",
         "numpy", "polars", "pyyaml", "onnx", "onnxruntime",
     )
+    .pip_install("flash-attn==2.6.3", extra_options="--no-build-isolation")
     # No flash-attn: on A100 we fall back to SDPA via the ANEMOI_* env vars set in _backend.py.
     # (Installing flash-attn is slow/fragile; not needed for the baseline.)
     .add_local_dir(".", remote_path=REPO)  # ship the current repo (run `modal run` from repo root)
