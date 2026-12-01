@@ -1,3 +1,12 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/ec4a-logo-dark.svg">
+    <img src="assets/brand/ec4a-logo.svg" alt="EC4A" height="88">
+  </picture>
+</p>
+
+<p align="center"><b>Compresser le modèle AIFS d'ECMWF pour des prévisions météo sur CPU, adaptées à l'Afrique.</b></p>
+
 # EC4A — Compressed AIFS
 
 **Edge AI Weather Forecasting for Africa** · ECMWF Code for Earth 2026 · Challenge #40
@@ -10,6 +19,12 @@ dans l'écosystème **Anemoi**.
 Pipeline : `baseline → profiling → pruning → quantization → distillation → LoRA → export ONNX`.
 
 ---
+
+## Vue d'ensemble
+
+<p align="center"><img src="assets/diagrams/pipeline.svg" alt="Pipeline EC4A : poids AIFS, baseline, profilage, élagage, quantification, distillation, LoRA régional, export ONNX, puis inférence Rust sur CPU et tableau de bord" width="100%"></p>
+
+<sub>Schéma réalisé avec [Excalidraw](https://excalidraw.com) ; la source modifiable est le fichier `.excalidraw` à côté du SVG.</sub>
 
 ## Quickstart
 
