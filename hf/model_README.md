@@ -16,7 +16,7 @@ library_name: anemoi
 Compressed, offline-capable variant of ECMWF's **AIFS** (`ecmwf/aifs-single-1.1`) for
 low-resource deployment in African NMHS. Part of ECMWF Code for Earth 2026, Challenge #40.
 
-- **Code**: https://github.com/MELAI-1/ec4a-compressed-aifs
+- **Code**: https://github.com/MELAI-1/EC4A-Compressed-AIFS
 - **Dataset**: https://huggingface.co/datasets/Astride1/EC4A
 - **Base model**: https://huggingface.co/ecmwf/aifs-single-1.1 (CC-BY-4.0, © ECMWF)
 

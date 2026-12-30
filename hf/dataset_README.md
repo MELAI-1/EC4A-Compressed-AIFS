@@ -15,7 +15,7 @@ pretty_name: EC4A Sahel Subsets
 Preprocessed subsets used to train/validate EC4A's regional LoRA adapter:
 ERA5 × CHIRPS × TAMSAT cross-referenced over the Sahel.
 
-- **Code**: https://github.com/MELAI-1/ec4a-compressed-aifs
+- **Code**: https://github.com/MELAI-1/EC4A-Compressed-AIFS
 - **Model**: https://huggingface.co/Astride1/EC4A
 
 ## Sources & licenses

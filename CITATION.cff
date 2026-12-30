@@ -9,7 +9,7 @@ authors:
     family-names: Edarzi
   - given-names: Similoluwa
     family-names: Okunowo
-repository-code: "https://github.com/MELAI-1/ec4a-compressed-aifs"
+repository-code: "https://github.com/MELAI-1/EC4A-Compressed-AIFS"
 license: Apache-2.0
 keywords:
   - weather-forecasting

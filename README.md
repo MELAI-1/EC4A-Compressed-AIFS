@@ -73,7 +73,7 @@ Hugging Face / Copernicus. Voir `data/README.md`.
 
 ## Liens
 
-- **Code** : https://github.com/MELAI-1/ec4a-compressed-aifs
+- **Code** : https://github.com/MELAI-1/EC4A-Compressed-AIFS
 - **Modèle EC4A (checkpoints)** : https://huggingface.co/Astride1/EC4A
 - **Dataset EC4A (sous-ensembles Sahel)** : https://huggingface.co/datasets/Astride1/EC4A
 - Modèle de départ : https://huggingface.co/ecmwf/aifs-single-1.1
